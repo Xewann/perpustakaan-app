@@ -4,6 +4,7 @@ use App\Http\Controllers\BookController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\MemberController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\LoanController;
 use Inertia\Inertia;
 
 Route::get('/', function () {
@@ -18,6 +19,13 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('books', BookController::class)->except('show');
     Route::resource('categories', CategoryController::class)->except('show');
     Route::resource('members', MemberController::class)->except('show');
+});
+
+Route::middleware(['auth', 'role:admin,petugas'])->group(function () {
+    Route::get('loans', [LoanController::class, 'index'])->name('loans.index');
+    Route::get('loans/create', [LoanController::class, 'create'])->name('loans.create');
+    Route::post('loans', [LoanController::class, 'store'])->name('loans.store');
+    Route::patch('loans/{loan}/return', [LoanController::class, 'return'])->name('loans.return');
 });
 
 require __DIR__.'/settings.php';
