@@ -4,22 +4,32 @@ import NavMain from '@/components/NavMain.vue';
 import NavUser from '@/components/NavUser.vue';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
 import { type NavItem } from '@/types';
-import { Link } from '@inertiajs/vue3';
-import { BookOpen, Folder, LayoutGrid } from 'lucide-vue-next';
+import { Link, usePage } from '@inertiajs/vue3';
+import { ArrowLeftRight, BarChart3, BookOpen, Folder, LayoutGrid, Library, Tags, Users } from 'lucide-vue-next'; // ikon baru ditambahkan
+import { computed } from 'vue'; // baru
 import AppLogo from './AppLogo.vue';
 
-const mainNavItems: NavItem[] = [
-    {
-        title: 'Dashboard',
-        href: '/dashboard',
-        icon: LayoutGrid,
-    },
+const page = usePage<any>(); // baru
+const role = computed(() => page.props.auth?.user?.role); // baru
+
+const menuUmum = [
+    { title: 'Dashboard', url: '/dashboard', icon: LayoutGrid },
+    { title: 'Peminjaman', url: '/loans', icon: ArrowLeftRight },
+    { title: 'Rekap Bulanan', url: '/reports', icon: BarChart3 },
 ];
+
+const menuAdmin = [
+    { title: 'Buku', url: '/books', icon: Library },
+    { title: 'Kategori', url: '/categories', icon: Tags },
+    { title: 'Anggota', url: '/members', icon: Users },
+];
+
+const mainNavItems = computed(() => (role.value === 'admin' ? [...menuUmum, ...menuAdmin] : menuUmum));
 
 const footerNavItems: NavItem[] = [
     {
         title: 'Github Repo',
-        href: 'https://github.com/laravel/vue-starter-kit',
+        href: 'https://github.com/Xewann/perpustakaan-app',
         icon: Folder,
     },
     {
@@ -53,5 +63,4 @@ const footerNavItems: NavItem[] = [
             <NavUser />
         </SidebarFooter>
     </Sidebar>
-    <slot />
 </template>
