@@ -1,0 +1,33 @@
+services:
+  php-webdev:
+    image: ${APP_IMAGE}
+    env_file: .env
+    mem_limit: 512m
+
+  nginx-webdev:
+    image: ${WEB_IMAGE}
+    mem_limit: 128m
+
+  db-webdev:
+    env_file: .env
+    mem_limit: 512m
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    mem_limit: 128m
+    ports:
+      - "${CADDY_PORT}:${CADDY_PORT}"
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN}
+      CADDY_PORT: ${CADDY_PORT}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - nginx-webdev
+
+volumes:
+  caddy-data:
+  caddy-config:

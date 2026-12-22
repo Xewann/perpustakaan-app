@@ -1,0 +1,34 @@
+services:
+  php-webdev:
+    restart: unless-stopped
+    environment:
+      DB_CONNECTION: pgsql
+      DB_HOST: db-webdev
+      DB_PORT: "5432"
+      DB_DATABASE: perpustakaan
+      DB_USERNAME: perpustakaan
+    depends_on:
+      db-webdev:
+        condition: service_healthy
+
+  nginx-webdev:
+    restart: unless-stopped
+    depends_on:
+      - php-webdev
+
+  db-webdev:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: perpustakaan
+      POSTGRES_USER: perpustakaan
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U perpustakaan -d perpustakaan"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+volumes:
+  db-data:

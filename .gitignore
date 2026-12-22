@@ -29,3 +29,13 @@ Homestead.json
 .env.production
 .phpactor.json
 auth.json
+
+.git
+.github
+**/node_modules
+**/vendor
+**/.env
+**/.env.*
+**/storage/logs/*
+**/public/build
+**/public/hot
