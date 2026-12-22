@@ -1,12 +1,6 @@
 services:
   php-webdev:
     restart: unless-stopped
-    environment:
-      DB_CONNECTION: pgsql
-      DB_HOST: db-webdev
-      DB_PORT: "5432"
-      DB_DATABASE: perpustakaan
-      DB_USERNAME: perpustakaan
     depends_on:
       db-webdev:
         condition: service_healthy
