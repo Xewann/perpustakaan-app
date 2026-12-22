@@ -1,0 +1,26 @@
+services:
+ php:
+  build:
+    context: .
+    dockerfile: docker/php/Dockerfile
+    target: dev
+  volumes:
+    - ./app/kelas-webdev:/var/www/html
+  environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      DB_PASSWORD: rahasia-dev
+ 
+  nginx-webdev:
+    image: nginx:alpine
+    ports:
+    - "8086:80"
+    volumes:
+    - ./app/kelas-webdev:/var/www/html:ro
+     - ./docker/nginx/dev.conf:/etc/nginx/conf.d/default.conf:ro
+ 
+ db-webdev:
+  ports:
+    - "5433:5432"
+  environment:
+  POSTGRES_PASSWORD: rahasia-dev
