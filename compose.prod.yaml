@@ -3,6 +3,12 @@ services:
     image: ${APP_IMAGE}
     env_file: .env
     mem_limit: 512m
+    environment:
+      DB_CONNECTION: pgsql
+      DB_HOST: db-webdev
+      DB_PORT: "5432"
+      DB_DATABASE: perpustakaan
+      DB_USERNAME: perpustakaan
 
   nginx-webdev:
     image: ${WEB_IMAGE}
