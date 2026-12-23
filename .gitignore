@@ -31,7 +31,6 @@ Homestead.json
 auth.json
 
 .git
-.github
 **/node_modules
 **/vendor
 **/.env
